@@ -11,6 +11,15 @@ import { join } from "node:path";
 const SENTENCE =
   "Mint a 'Seven-Day Streak' badge after seven consecutive daily check-ins and show a live countdown on the profile, so each check-in visibly moves the user closer to a badge that disappears if a day is skipped.";
 
+// Gate: one sentence, 1-240 characters. Fail loudly instead of writing an
+// entry the judge would reject outright.
+if (SENTENCE.length < 1 || SENTENCE.length > 240) {
+  throw new Error(`entry sentence must be 1-240 chars, got ${SENTENCE.length}`);
+}
+if (SENTENCE.trim() !== SENTENCE || !SENTENCE.endsWith(".")) {
+  throw new Error("entry sentence must be a single trimmed sentence ending in a period");
+}
+
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, "entry.txt"), SENTENCE, "utf8");
